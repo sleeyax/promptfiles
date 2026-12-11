@@ -22,6 +22,10 @@
   This covers only your own actions: it says nothing about how the repo or its host handles branches on merge, so don't draw conclusions about that from it.
 - Attribution belongs in git commit messages only. Never put a `Co-Authored-By` trailer, a "Generated with" footer, or any other attribution in a PR or MR body, whatever the existing PRs in the repo happen to do.
 
+## GitHub
+
+- Upload images or videos for a PR, issue or comment body with `gh ... --attach ./file.png`; see `--help`.
+
 ## Local Docker databases
 
 - When working with a database running in a local Docker container, prefer the tooling inside the container (via `docker [compose] exec`) to inspect or modify data. Only fall back to host tooling when the required tool is not available inside the container.
