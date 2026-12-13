@@ -32,7 +32,18 @@ Pass `-y` anyway so the command can't block.
 If the CLI can't do the job — it's unavailable, the command fails, or the install is in a state it won't reconcile — edit `~/.agents/skills/` and the symlinks under `~/.claude/skills/` directly, and say that you did.
 Leave no dangling symlinks behind.
 
-Removing a skill from this repo does not touch an existing install, so uninstall it separately.
+### Refresh after each commit
+
+Global installs are copies, so they go stale until re-added.
+After every commit you make that touches `skills/`, on any branch or worktree, re-add the skills that commit touched:
+
+```bash
+npx skills add . -g -y -s <name>...
+```
+
+The names come from the `name` frontmatter of each skill directory the commit changed.
+When the commit removes or renames a skill, also uninstall the old name with `npx skills remove --global <old-name> -y` in the same step.
+Then tell the user to restart their agent so it loads the new skills.
 
 The `skills` CLI does not handle output styles. Install those by symlinking `output-styles/` into `~/.claude/output-styles/`, or let the plugin ship them.
 

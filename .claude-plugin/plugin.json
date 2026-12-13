@@ -21,6 +21,7 @@
     "./skills/frontend/tailwind-v3-compat",
     "./skills/git/git-branch",
     "./skills/git/git-commit",
+    "./skills/git/pr",
     "./skills/integrations/granola-notes",
     "./skills/integrations/openshift/oc-query-db",
     "./skills/review/address-review",
