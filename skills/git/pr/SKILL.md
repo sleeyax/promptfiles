@@ -40,29 +40,18 @@ Every stop here names its reason, with nothing pushed.
 - **Push kind**: `new` (not on `origin`), `up-to-date`, `fast-forward` (`origin/<branch>` is an ancestor of HEAD) or `non-fast-forward`.
 - More `before:` lines than `attach:` lines stops, naming the first unpaired file.
 
-### 2. Verify
+### 2. Draft or ready
 
-Find the repo's check command in this order: its AGENTS.md or CLAUDE.md, then its CI workflows, then `package.json` scripts, a `Makefile` or a `justfile`.
-When it stays unclear, ask the user, offering the candidates and a skip.
-
-Run it from the repo root on HEAD.
-A failure does not stop the run: it decides draft or ready.
-A failure only in test files the branch does not touch (`git diff --name-only origin/<base>...HEAD`) that pass when run on their own is a flake: run the command once more, and the second result counts.
-Both runs go in `### Verification`.
-
-### 3. Draft or ready
-
+The work is finished and tested by the time this skill runs, so it runs no checks of its own.
 The first match wins:
 
-1. An open PR that is already ready stays ready, whatever this run finds; a human may have marked it ready by hand.
-   A failing verify goes in `### Verification` and the report.
+1. An open PR that is already ready stays ready; a human may have marked it ready by hand.
 2. `hold:` makes it a draft.
-3. A skipped or failing verify makes it a draft.
-4. Otherwise it is ready.
+3. Otherwise it is ready.
 
 The user can flip the outcome at the gate.
 
-### 4. Title and body
+### 3. Title and body
 
 - **Title**: in the style of `git log --oneline -20`, Conventional Commits when the log shows no other style.
   The type is that of the main user-visible change: `feat` before `fix` before the rest.
@@ -72,7 +61,7 @@ The user can flip the outcome at the gate.
 - Re-runs regenerate the title and the whole body and describe the PR as it stands, with no "Updated:" notes.
   Edits a human made to the body are overwritten, so the gate shows them first.
 
-### 5. Gate
+### 4. Gate
 
 One prompt before anything is pushed, showing:
 
@@ -84,7 +73,7 @@ One prompt before anything is pushed, showing:
 
 The user publishes, asks for changes, or aborts.
 
-### 6. Push and publish
+### 5. Push and publish
 
 1. Push by kind: `new` with `git push -u origin <branch>`, `fast-forward` with `git push`, `up-to-date` not at all, and `non-fast-forward` with `git push --force-with-lease origin <branch>` only once the user agreed.
    A lease that no longer holds is a stop.
@@ -122,7 +111,7 @@ In this order, with empty optional sections left out:
    - A Before goes with a piece of evidence only when the change alters something a reviewer could already see before the PR, and the old state makes the difference clearer.
      With one, `**Before**` and `**After**` are paragraphs of their own, each above its evidence.
      Without one, the evidence stands alone with no label.
-   - `### Verification`: each command and its result, then an explicit `Not run: …`.
+   - `### Verification`: each check the session ran on the finished work and its result, then an explicit `Not run: …`.
      A fix's regression test with a Before: `**Before**` over a fenced block of only the failing lines from its red run, then `**After**` over the passing result.
      Nothing runs against the base to produce a Before.
    - `### Screenshots` (optional): only the files handed over as `before:` and `attach:`, referenced as `![<alt>](./<file>)` so `--attach` uploads them and rewrites the reference.
@@ -148,4 +137,4 @@ Recommendations, not hard rules:
 
 ## Report
 
-The PR's URL, draft or ready with the reason, the verify result, and the behind-base count when above 0.
+The PR's URL, draft or ready with the reason, and the behind-base count when above 0.
