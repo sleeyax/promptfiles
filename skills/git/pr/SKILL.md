@@ -1,7 +1,7 @@
 ---
 name: pr
 description: "Push the current branch and open or update its GitHub PR, with a description a reviewer can follow without reading the code. Use when the user asks to open, create or refresh a PR, or when finished work is ready for one. Defer to a PR skill that claims the repo by its owner or organisation."
-argument-hint: "[hold: <reason>] [attach: <file>[#<alt>] …] [before: <file>[#<alt>] …]"
+argument-hint: "[attach: <file>[#<alt>] …] [before: <file>[#<alt>] …]"
 ---
 
 # pr
@@ -15,7 +15,6 @@ One `key: <text>` per line, all optional:
 
 | Argument | Meaning |
 | -- | -- |
-| `hold: <reason>` | open the PR as a draft, or keep it one |
 | `attach: <file>[#<alt>]` | an image or video to show under `### Screenshots`; one per line |
 | `before: <file>[#<alt>]` | the Before of the `attach:` file at the same position; one per line |
 
@@ -43,13 +42,9 @@ Every stop here names its reason, with nothing pushed.
 ### 2. Draft or ready
 
 The work is finished and tested by the time this skill runs, so it runs no checks of its own.
-The first match wins:
 
-1. An open PR that is already ready stays ready; a human may have marked it ready by hand.
-2. `hold:` makes it a draft.
-3. Otherwise it is ready.
-
-The user can flip the outcome at the gate.
+- A new PR is ready, or a draft when the user asked for one.
+- An open PR keeps its state unless the user asks to change it; a human may have set it by hand.
 
 ### 3. Title and body
 
@@ -66,7 +61,7 @@ The user can flip the outcome at the gate.
 One prompt before anything is pushed, showing:
 
 - the title and the body;
-- draft or ready, with the reason;
+- draft or ready;
 - the base and where it came from (recorded, the open PR or the default branch), and the behind-base count when above 0;
 - on a re-run, `diff -u <live file> <body file>`;
 - for a `non-fast-forward` push: that the branch was rewritten since it was pushed, and a request to push with `--force-with-lease`.
@@ -81,7 +76,7 @@ The user publishes, asks for changes, or aborts.
 2. Run from the repo root, with one `--attach <file>[#<alt>]` per `before:` and `attach:` file:
    - No open PR: `gh pr create --base <base> --title <title> --body-file <body file> [--draft]`.
    - An open PR: `gh pr edit <number> --title <title> --body-file <body file>`, never a second PR.
-     A draft that is now ready gets `gh pr ready <number>` after the edit.
+     When the user asked to change its state, run `gh pr ready <number>` (or `--undo` for a draft) after the edit.
 
 ## Body
 
@@ -137,4 +132,4 @@ Recommendations, not hard rules:
 
 ## Report
 
-The PR's URL, draft or ready with the reason, and the behind-base count when above 0.
+The PR's URL, draft or ready, and the behind-base count when above 0.
