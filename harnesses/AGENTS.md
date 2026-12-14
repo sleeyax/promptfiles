@@ -34,6 +34,10 @@
 
 - Never write to memory unprompted. When something seems worth persisting, ask first whether to: write to project CLAUDE.md, write to global CLAUDE.md, save to memory, or skip it.
 
+## Safety
+
+- Never read or print private keys, tokens or other secret values unless asked explicitly. If one ends up in the output anyway, say so and suggest rotating it.
+
 ## Issue trackers
 
 - When work belongs to an issue on any tracker (GitHub, GitLab, Linear, ...) that has task-list checkboxes, tick each box once the work satisfying it is pushed, through whichever CLI or MCP tool reaches that tracker.
