@@ -34,7 +34,7 @@ Every stop here names its reason, with nothing pushed.
   On a re-run the open PR's current base wins.
 - **Stacked**: the base is not the default branch and `gh pr list --head <base> --state open` finds a PR.
 - **Behind**: `git rev-list --count HEAD..origin/<base>`.
-  The branch is published as it is, without a rebase or merge, and the gate says so.
+  The branch is published as it is, without a rebase or merge, and the report says so.
 - **Open PR**: `gh pr list --head <branch> --state open --json number,url,isDraft,baseRefName,body`.
 - **Push kind**: `new` (not on `origin`), `up-to-date`, `fast-forward` (`origin/<branch>` is an ancestor of HEAD) or `non-fast-forward`.
 - More `before:` lines than `attach:` lines stops, naming the first unpaired file.
@@ -54,23 +54,13 @@ The work is finished and tested by the time this skill runs, so it runs no check
 - **Body**: write it (Body, below) into a temporary file from the whole branch against its base and the conversation.
   On a re-run, save the live body to a second file.
 - Re-runs regenerate the title and the whole body and describe the PR as it stands, with no "Updated:" notes.
-  Edits a human made to the body are overwritten, so the gate shows them first.
+  Edits a human made to the body are overwritten, so the report shows them.
 
-### 4. Gate
+### 4. Push and publish
 
-One prompt before anything is pushed, showing:
+Asking to open or refresh the PR is the go-ahead, so this step runs without a confirmation prompt.
 
-- the title and the body;
-- draft or ready;
-- the base and where it came from (recorded, the open PR or the default branch), and the behind-base count when above 0;
-- on a re-run, `diff -u <live file> <body file>`;
-- for a `non-fast-forward` push: that the branch was rewritten since it was pushed, and a request to push with `--force-with-lease`.
-
-The user publishes, asks for changes, or aborts.
-
-### 5. Push and publish
-
-1. Push by kind: `new` with `git push -u origin <branch>`, `fast-forward` with `git push`, `up-to-date` not at all, and `non-fast-forward` with `git push --force-with-lease origin <branch>` only once the user agreed.
+1. Push by kind: `new` with `git push -u origin <branch>`, `fast-forward` with `git push`, `up-to-date` not at all, and `non-fast-forward` with `git push --force-with-lease origin <branch>`.
    A lease that no longer holds is a stop.
    This skill never runs `--force`.
 2. Run from the repo root, with one `--attach <file>[#<alt>]` per `before:` and `attach:` file:
@@ -132,4 +122,8 @@ Recommendations, not hard rules:
 
 ## Report
 
-The PR's URL, draft or ready, and the behind-base count when above 0.
+- the PR's URL and its title;
+- draft or ready;
+- the base and where it came from (recorded, the open PR or the default branch), and the behind-base count when above 0;
+- for a `non-fast-forward` push: that the branch was rewritten since it was last pushed and went up with `--force-with-lease`;
+- on a re-run where the old live body differs from the new one, `diff -u <live file> <body file>`, so edits a human made can be restored.
