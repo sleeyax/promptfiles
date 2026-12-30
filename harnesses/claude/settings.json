@@ -30,22 +30,14 @@
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
-    "context7@claude-plugins-official": true,
     "clangd-lsp@claude-plugins-official": true,
-    "mattpocock-skills@mattpocock": true,
-    "codex@openai-codex": true
+    "mattpocock-skills@mattpocock": true
   },
   "extraKnownMarketplaces": {
     "mattpocock": {
       "source": {
         "source": "github",
         "repo": "mattpocock/skills"
-      }
-    },
-    "openai-codex": {
-      "source": {
-        "source": "github",
-        "repo": "openai/codex-plugin-cc"
       }
     }
   },
